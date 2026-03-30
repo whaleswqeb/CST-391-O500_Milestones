@@ -1,0 +1,245 @@
+.resource-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Status Badge */
+.resource-status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.resource-status-badge.available {
+  background: #e6f9f0;
+  color: #1b9c5a;
+}
+
+.resource-status-badge.unavailable {
+  background: #ffe6e6;
+  color: #d90429;
+}
+
+/* Image */
+.resource-card-image {
+  position: relative;
+  width: 100%;
+  height: 180px;
+}
+
+.resource-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resource-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+
+/* Category Badge */
+.resource-category-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: #fff;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* Content */
+.resource-card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resource-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Meta Info */
+.resource-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.resource-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-icon-small {
+  width: 16px;
+  height: 16px;
+}
+
+/* Last Updated */
+.resource-last-updated {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Buttons */
+.resource-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.resource-actions button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-edit {
+  background: #eef2ff;
+  color: #4361ee;
+}
+
+.btn-edit:hover {
+  background: #dbe4ff;
+}
+
+.btn-delete {
+  background: #ffeaea;
+  color: #e63946;
+}
+
+.btn-delete:hover {
+  background: #ffd6d6;
+}
+
+.action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Availability Indicator */
+.availability-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.indicator-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.available .indicator-pulse {
+  background: #2ecc71;
+  box-shadow: 0 0 0 rgba(46, 204, 113, 0.7);
+  animation: pulse 1.5s infinite;
+}
+
+.unavailable .indicator-pulse {
+  background: #e74c3c;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(46, 204, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+  }
+}
+
+/* ===================== */
+/* 📱 RESPONSIVE DESIGN */
+/* ===================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .resource-card-image {
+    height: 160px;
+  }
+
+  .resource-name {
+    font-size: 16px;
+  }
+
+  .resource-actions {
+    flex-direction: column;
+  }
+
+  .resource-actions button {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .resource-card {
+    border-radius: 12px;
+  }
+
+  .resource-card-content {
+    padding: 12px;
+  }
+
+  .resource-name {
+    font-size: 15px;
+  }
+
+  .resource-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .resource-card-image {
+    height: 140px;
+  }
+
+  .resource-status-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .resource-category-badge {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+}

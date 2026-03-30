@@ -1,0 +1,524 @@
+.upcoming-events {
+  background: white;
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header Styles */
+.ue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ue-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ue-title-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0;
+}
+
+.ue-icon {
+  width: 24px;
+  height: 24px;
+  stroke: #667eea;
+}
+
+.ue-count {
+  background: #f0f0f0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Quick Stats */
+.ue-quick-stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.ue-stat-item {
+  text-align: center;
+  padding: 0.25rem 0.75rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  min-width: 60px;
+}
+
+.ue-stat-value {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #667eea;
+  line-height: 1.2;
+}
+
+.ue-stat-label {
+  font-size: 0.7rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Filter Bar */
+.ue-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+}
+
+.ue-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.ue-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.ue-search-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.ue-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.ue-filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ue-filter-select {
+  padding: 0.75rem 2rem 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+}
+
+.ue-filter-select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.ue-sort-order {
+  width: 40px;
+  height: 40px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.ue-sort-order:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* Events List */
+.ue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar */
+.ue-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ue-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.ue-list::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 10px;
+}
+
+.ue-list::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Event Item */
+.ue-event-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  animation: slideIn 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ue-event-item:hover {
+  transform: translateX(5px);
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.ue-event-item.today {
+  border-left: 4px solid #ef4444;
+}
+
+.ue-event-item.soon {
+  border-left: 4px solid #f59e0b;
+}
+
+/* Date Badge */
+.ue-date-badge {
+  min-width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.ue-date-day {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ue-date-month {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Event Details */
+.ue-event-details {
+  flex: 1;
+}
+
+.ue-event-title {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.ue-event-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.ue-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.ue-icon-small {
+  width: 14px;
+  height: 14px;
+  stroke: #999;
+}
+
+.ue-resource-badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  background: #e9ecef;
+  border-radius: 4px;
+  color: #666;
+}
+
+.ue-event-description {
+  font-size: 0.8rem;
+  color: #999;
+  margin: 0;
+}
+
+/* View Button */
+.ue-view-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  color: #666;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.ue-view-btn:hover {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+/* Time Indicator */
+.ue-time-indicator {
+  position: absolute;
+  top: -5px;
+  right: 1rem;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.ue-time-indicator.today {
+  color: #ef4444;
+}
+
+.ue-time-indicator.soon {
+  color: #f59e0b;
+}
+
+/* Empty State */
+.ue-empty {
+  text-align: center;
+  padding: 3rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+}
+
+.ue-empty p {
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.ue-empty small {
+  color: #999;
+}
+
+/* Footer */
+.ue-footer {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.ue-view-all {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+
+.ue-view-all:hover {
+  background: #f0f0f0;
+  transform: translateX(5px);
+}
+
+/* Timeline */
+.ue-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 50px;
+}
+
+.ue-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #667eea;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ue-timeline-dot:hover {
+  transform: scale(1.5);
+  background: #764ba2;
+}
+
+.ue-timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 100px;
+  height: 2px;
+  background: #e9ecef;
+  pointer-events: none;
+}
+
+/* Loader */
+.ue-loader {
+  padding: 3rem;
+  text-align: center;
+  background: white;
+  border-radius: 24px;
+}
+
+.ue-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ue-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ue-quick-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ue-filter-bar {
+    flex-direction: column;
+  }
+
+  .ue-filter-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ue-filter-select {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .ue-event-item {
+    flex-wrap: wrap;
+  }
+
+  .ue-view-btn {
+    width: 100%;
+  }
+
+  .ue-time-indicator {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .ue-timeline {
+    display: none;
+  }
+}
+
+/* Animation for new items */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+  }
+}
+
+.ue-event-item.today .ue-date-badge {
+  animation: pulse 2s infinite;
+}
+
+/* Hover Effects */
+.ue-event-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.ue-event-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ue-event-item:hover::before {
+  opacity: 1;
+}
